@@ -1,0 +1,20 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav
+    #sidenav
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()"
+    class="layout-sidenav">
+    <app-sidebar></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="layout-content">
+    <app-header (toggleSidebar)="toggleSidenav()"></app-header>
+    @if (isLoading()) {
+      <mat-progress-bar mode="indeterminate" class="layout-progress"></mat-progress-bar>
+    }
+    <main class="layout-main">
+      <router-outlet></router-outlet>
+    </main>
+    <app-footer></app-footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

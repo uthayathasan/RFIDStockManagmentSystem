@@ -1,0 +1,94 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// RSMS palette derived from CLAUDE.md spec
+$rsms-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$cyan-palette,
+  ),
+  density: (
+    scale: -1,
+  ),
+));
+
+:root {
+  @include mat.all-component-themes($rsms-theme);
+
+  // CSS custom properties so plain CSS can reuse the palette
+  --rsms-primary: #1e3a5f;
+  --rsms-accent: #00a896;
+  --rsms-warn: #e63946;
+  --rsms-success: #2dc653;
+  --rsms-warning: #f4a261;
+  --rsms-info: #457b9d;
+  --rsms-bg-light: #f8f9fa;
+  --rsms-bg-card: #ffffff;
+  --rsms-text-primary: #212529;
+  --rsms-text-secondary: #6c757d;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--rsms-bg-light);
+  color: var(--rsms-text-primary);
+}
+
+// ---------------------------------------------------------------------------
+// Material form-field hardening.
+// Tailwind's preflight (`@tailwind base`) resets every <input> with
+// `line-height: inherit; font-size: 100%; padding: 0`, which collapses the
+// MDC text-field's internal baseline grid. Combined with our global
+// `density: -1` theme (which shrinks the infix height), the input text ends
+// up overlapping the outlined border. Restoring explicit metrics on the MDC
+// input and giving the infix a sane min-height fixes every form across the
+// app — not just the login page.
+.mat-mdc-form-field {
+  .mdc-text-field__input {
+    line-height: 1.5;
+    height: auto;
+    box-sizing: border-box;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 52px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    box-sizing: border-box;
+  }
+
+  .mat-mdc-form-field-flex {
+    align-items: center;
+  }
+
+  .mat-mdc-form-field-icon-prefix,
+  .mat-mdc-form-field-icon-suffix {
+    display: inline-flex;
+    align-items: center;
+    color: var(--rsms-text-secondary);
+  }
+}
+
+// Snack-bar palette
+.mat-mdc-snack-bar-container {
+  &.snack-success { --mdc-snackbar-container-color: #2dc653; }
+  &.snack-info    { --mdc-snackbar-container-color: #457b9d; }
+  &.snack-warning { --mdc-snackbar-container-color: #f4a261; }
+  &.snack-error   { --mdc-snackbar-container-color: #e63946; }
+
+  &.snack-success,
+  &.snack-info,
+  &.snack-warning,
+  &.snack-error {
+    --mat-mdc-snack-bar-button-color: #ffffff;
+    --mdc-snackbar-supporting-text-color: #ffffff;
+  }
+}

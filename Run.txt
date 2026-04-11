@@ -1,0 +1,6 @@
+dotnet ef database update -p src/Infrastructure/RSMS.Infrastructure -s src/Presentation/RSMS.API
+
+ dotnet run --project src/Presentation/RSMS.API  
+
+ cd src/Presentation/RSMS.Web
+  npm start

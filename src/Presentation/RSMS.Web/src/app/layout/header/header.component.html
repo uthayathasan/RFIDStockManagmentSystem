@@ -1,0 +1,74 @@
+<mat-toolbar class="header">
+  <button
+    mat-icon-button
+    class="sidebar-toggle"
+    (click)="toggleSidebar.emit()"
+    matTooltip="Toggle navigation">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    @for (crumb of crumbs(); track crumb.url; let last = $last) {
+      @if (!last) {
+        <a [routerLink]="crumb.url" class="crumb">{{ crumb.label }}</a>
+        <mat-icon class="crumb-sep">chevron_right</mat-icon>
+      } @else {
+        <span class="crumb crumb-current">{{ crumb.label }}</span>
+      }
+    }
+  </nav>
+
+  <div class="header-search">
+    <mat-icon>search</mat-icon>
+    <input
+      type="text"
+      placeholder="Search products, orders, tags…"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()" />
+  </div>
+
+  <button
+    mat-icon-button
+    class="header-action"
+    matTooltip="Alerts"
+    [matBadge]="unreadAlerts() || null"
+    matBadgeColor="warn"
+    matBadgeSize="small"
+    [routerLink]="['/alerts']">
+    <mat-icon>notifications</mat-icon>
+  </button>
+
+  <button mat-icon-button class="header-action" matTooltip="Help">
+    <mat-icon>help_outline</mat-icon>
+  </button>
+
+  <button mat-button class="user-trigger" [matMenuTriggerFor]="userMenu">
+    <span class="avatar">{{ initials() }}</span>
+    <span class="user-name">{{ user()?.fullName ?? user()?.email }}</span>
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu" xPosition="before">
+    <div class="user-menu-header">
+      <div class="user-menu-name">{{ user()?.fullName }}</div>
+      <div class="user-menu-email">{{ user()?.email }}</div>
+      @if (user()?.roles?.length) {
+        <div class="user-menu-roles">{{ user()?.roles?.join(' • ') }}</div>
+      }
+    </div>
+    <mat-divider></mat-divider>
+    <button mat-menu-item [routerLink]="['/settings', 'profile']">
+      <mat-icon>person</mat-icon>
+      <span>My Profile</span>
+    </button>
+    <button mat-menu-item [routerLink]="['/settings']">
+      <mat-icon>settings</mat-icon>
+      <span>Settings</span>
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Sign out</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

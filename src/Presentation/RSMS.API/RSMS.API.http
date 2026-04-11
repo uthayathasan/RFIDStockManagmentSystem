@@ -1,0 +1,6 @@
+@RSMS.API_HostAddress = http://localhost:5255
+
+GET {{RSMS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

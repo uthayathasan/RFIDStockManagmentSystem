@@ -1,0 +1,31 @@
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <mat-icon class="brand-mark">qr_code_scanner</mat-icon>
+    <div class="brand-text">
+      <span class="brand-title">RSMS</span>
+      <span class="brand-sub">Stock Management</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (section of sections(); track trackBySection($index, section)) {
+      <div class="nav-section">
+        @if (section.title) {
+          <div class="nav-section-title">{{ section.title }}</div>
+        }
+        <mat-nav-list dense>
+          @for (item of section.items; track trackByItem($index, item)) {
+            <a
+              mat-list-item
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: false }">
+              <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.label }}</span>
+            </a>
+          }
+        </mat-nav-list>
+      </div>
+    }
+  </nav>
+</div>

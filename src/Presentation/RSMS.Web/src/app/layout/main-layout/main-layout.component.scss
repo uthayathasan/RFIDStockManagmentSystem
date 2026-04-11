@@ -1,0 +1,26 @@
+.layout-container {
+  height: 100vh;
+}
+
+.layout-sidenav {
+  width: 260px;
+  border: none;
+}
+
+.layout-content {
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+.layout-progress {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.layout-main {
+  flex: 1;
+  padding: 1.5rem;
+  overflow: auto;
+}

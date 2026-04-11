@@ -1,0 +1,90 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e3a5f;
+  color: #f8f9fa;
+  width: 260px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  .brand-mark {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #00a896;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+    color: rgba(248, 249, 250, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0 1.5rem;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+  }
+}
+
+.nav-section {
+  padding: 0.5rem 0;
+}
+
+.nav-section-title {
+  padding: 0.75rem 1.5rem 0.25rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(248, 249, 250, 0.55);
+  font-weight: 600;
+}
+
+::ng-deep .sidebar-nav .mat-mdc-list-item {
+  --mdc-list-list-item-label-text-color: #f8f9fa;
+  --mdc-list-list-item-leading-icon-color: rgba(248, 249, 250, 0.75);
+  --mdc-list-list-item-hover-label-text-color: #ffffff;
+  --mdc-list-list-item-hover-leading-icon-color: #00a896;
+
+  border-left: 3px solid transparent;
+  margin: 2px 0;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    background: rgba(0, 168, 150, 0.16);
+    border-left-color: #00a896;
+    --mdc-list-list-item-label-text-color: #ffffff;
+    --mdc-list-list-item-leading-icon-color: #00a896;
+  }
+}
