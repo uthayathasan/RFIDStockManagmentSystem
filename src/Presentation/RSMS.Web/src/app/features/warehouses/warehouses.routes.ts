@@ -1,10 +1,24 @@
 import { Routes } from '@angular/router';
-import { PlaceholderPageComponent } from '../../shared/components/placeholder-page/placeholder-page.component';
 
 export default [
   {
     path: '',
-    component: PlaceholderPageComponent,
-    data: { title: 'Warehouses', description: 'Warehouses, zones, and locations management.', icon: 'warehouse', phase: 'Phase 2' },
+    loadComponent: () =>
+      import('./components/warehouse-list/warehouse-list.component').then((m) => m.WarehouseListComponent),
+  },
+  {
+    path: 'new',
+    loadComponent: () =>
+      import('./components/warehouse-form/warehouse-form.component').then((m) => m.WarehouseFormComponent),
+  },
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./components/warehouse-detail/warehouse-detail.component').then((m) => m.WarehouseDetailComponent),
+  },
+  {
+    path: ':id/edit',
+    loadComponent: () =>
+      import('./components/warehouse-form/warehouse-form.component').then((m) => m.WarehouseFormComponent),
   },
 ] satisfies Routes;

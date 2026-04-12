@@ -1,0 +1,87 @@
+<div class="form-page">
+  @if (loading()) {
+    <p class="loading-text">Loading warehouse...</p>
+  } @else {
+    <div class="page-header">
+      <button mat-icon-button (click)="onCancel()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div>
+        <h1>{{ isEditMode() ? 'Edit Warehouse' : 'New Warehouse' }}</h1>
+        <p class="subtitle">{{ isEditMode() ? 'Update warehouse information' : 'Add a new warehouse' }}</p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-card>
+        <mat-card-header><mat-card-title>Basic Information</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="form-grid">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Code</mat-label>
+              <input matInput formControlName="code" placeholder="e.g. WH01">
+              @if (form.get('code')?.hasError('required')) { <mat-error>Code is required</mat-error> }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name">
+              @if (form.get('name')?.hasError('required')) { <mat-error>Name is required</mat-error> }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Capacity</mat-label>
+              <input matInput formControlName="capacity" type="number">
+              @if (form.get('capacity')?.hasError('min')) { <mat-error>Capacity must be positive</mat-error> }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Manager Name</mat-label>
+              <input matInput formControlName="managerName">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Contact Phone</mat-label>
+              <input matInput formControlName="contactPhone">
+            </mat-form-field>
+
+            @if (isEditMode()) {
+              <div class="toggle-field">
+                <mat-slide-toggle formControlName="isActive">Active</mat-slide-toggle>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Address</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="form-grid">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="span-2">
+              <mat-label>Address</mat-label>
+              <input matInput formControlName="address">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>City</mat-label>
+              <input matInput formControlName="city">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Country</mat-label>
+              <input matInput formControlName="country">
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="onCancel()">Cancel</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : (isEditMode() ? 'Update Warehouse' : 'Create Warehouse') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

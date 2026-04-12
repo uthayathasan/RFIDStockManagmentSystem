@@ -1,0 +1,27 @@
+<div class="supplier-list-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Suppliers</h1>
+      <p class="subtitle">Manage your supplier directory</p>
+    </div>
+    <div class="page-header-actions">
+      <button mat-flat-button color="primary" (click)="onAddSupplier()">
+        <mat-icon>add</mat-icon>
+        Add Supplier
+      </button>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((suppliers$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    [actions]="actions"
+    title="Suppliers"
+    exportFileName="suppliers"
+    emptyMessage="No suppliers found"
+    emptyIcon="local_shipping"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

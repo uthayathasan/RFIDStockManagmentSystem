@@ -1,10 +1,24 @@
 import { Routes } from '@angular/router';
-import { PlaceholderPageComponent } from '../../shared/components/placeholder-page/placeholder-page.component';
 
 export default [
   {
     path: '',
-    component: PlaceholderPageComponent,
-    data: { title: 'Customers', description: 'Customer directory with credit limits and order history.', icon: 'business_center', phase: 'Phase 2' },
+    loadComponent: () =>
+      import('./components/customer-list/customer-list.component').then((m) => m.CustomerListComponent),
+  },
+  {
+    path: 'new',
+    loadComponent: () =>
+      import('./components/customer-form/customer-form.component').then((m) => m.CustomerFormComponent),
+  },
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./components/customer-detail/customer-detail.component').then((m) => m.CustomerDetailComponent),
+  },
+  {
+    path: ':id/edit',
+    loadComponent: () =>
+      import('./components/customer-form/customer-form.component').then((m) => m.CustomerFormComponent),
   },
 ] satisfies Routes;

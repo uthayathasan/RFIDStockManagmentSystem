@@ -1,0 +1,103 @@
+<div class="detail-page">
+  @if (loading()) {
+    <mat-card><mat-card-content><p class="loading-text">Loading supplier...</p></mat-card-content></mat-card>
+  } @else if (supplier()) {
+    <div class="page-header">
+      <button mat-icon-button (click)="onBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-info">
+        <div class="header-top">
+          <h1>{{ supplier()!.name }}</h1>
+          <mat-chip-set>
+            <mat-chip [class]="supplier()!.isActive ? 'chip-active' : 'chip-inactive'">
+              {{ supplier()!.isActive ? 'Active' : 'Inactive' }}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+        <p class="subtitle">{{ supplier()!.code }}
+          @if (supplier()!.city) {
+            <span> &middot; {{ supplier()!.city }}</span>
+          }
+          @if (supplier()!.country) {
+            <span>, {{ supplier()!.country }}</span>
+          }
+        </p>
+      </div>
+      <div class="header-actions">
+        <button mat-stroked-button color="primary" (click)="onEdit()">
+          <mat-icon>edit</mat-icon> Edit
+        </button>
+        <button mat-stroked-button color="warn" (click)="onDelete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-cards">
+      <mat-card>
+        <mat-card-header><mat-card-title>Contact Information</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Contact Person</span>
+              <span class="value">{{ supplier()!.contactPerson || '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Email</span>
+              <span class="value">{{ supplier()!.email || '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Phone</span>
+              <span class="value">{{ supplier()!.phone || '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Tax ID</span>
+              <span class="value">{{ supplier()!.taxId || '—' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Address</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="detail-grid">
+            <div class="detail-item span-2">
+              <span class="label">Address</span>
+              <span class="value">{{ supplier()!.address || '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">City</span>
+              <span class="value">{{ supplier()!.city || '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Country</span>
+              <span class="value">{{ supplier()!.country || '—' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Terms & Performance</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Payment Terms</span>
+              <span class="value">{{ supplier()!.paymentTerms || '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Lead Time</span>
+              <span class="value">{{ supplier()!.leadTimeDays ? supplier()!.leadTimeDays + ' days' : '—' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Rating</span>
+              <span class="value">{{ supplier()!.rating != null ? supplier()!.rating + ' / 5' : '—' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

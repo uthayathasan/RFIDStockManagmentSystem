@@ -27,9 +27,9 @@
 
 ### Phase 2 — Core Master Data
 - [x] ~~8. Products module (full CRUD, both backend + frontend)~~ (2026-04-12)
-- [ ] 9. Suppliers module
-- [ ] 10. Customers module
-- [ ] 11. Warehouses, Zones, Locations module
+- [x] ~~9. Suppliers module~~ (2026-04-12)
+- [x] ~~10. Customers module~~ (2026-04-12)
+- [x] ~~11. Warehouses, Zones, Locations module~~ (2026-04-12)
 - [x] ~~12. Shared data table component~~ (2026-04-11)
 
 ### Phase 3 — RFID Foundation

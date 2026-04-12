@@ -1,0 +1,27 @@
+<div class="customer-list-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Customers</h1>
+      <p class="subtitle">Manage your customer directory</p>
+    </div>
+    <div class="page-header-actions">
+      <button mat-flat-button color="primary" (click)="onAddCustomer()">
+        <mat-icon>add</mat-icon>
+        Add Customer
+      </button>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((customers$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    [actions]="actions"
+    title="Customers"
+    exportFileName="customers"
+    emptyMessage="No customers found"
+    emptyIcon="business_center"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

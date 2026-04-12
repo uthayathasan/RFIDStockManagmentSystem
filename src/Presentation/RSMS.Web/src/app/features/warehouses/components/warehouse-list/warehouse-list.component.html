@@ -1,0 +1,27 @@
+<div class="warehouse-list-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Warehouses</h1>
+      <p class="subtitle">Manage warehouses, zones, and locations</p>
+    </div>
+    <div class="page-header-actions">
+      <button mat-flat-button color="primary" (click)="onAddWarehouse()">
+        <mat-icon>add</mat-icon>
+        Add Warehouse
+      </button>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((warehouses$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    [actions]="actions"
+    title="Warehouses"
+    exportFileName="warehouses"
+    emptyMessage="No warehouses found"
+    emptyIcon="warehouse"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

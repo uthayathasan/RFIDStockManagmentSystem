@@ -8,6 +8,14 @@ internal sealed class WarehouseRepository : Repository<Warehouse>, IWarehouseRep
 {
     public WarehouseRepository(RSMSDbContext context) : base(context) { }
 
+    public override async Task<IReadOnlyList<Warehouse>> FindAsync(
+        System.Linq.Expressions.Expression<Func<Warehouse, bool>> predicate,
+        CancellationToken cancellationToken = default)
+        => await _dbSet.AsNoTracking()
+            .Include(w => w.Zones)
+            .Where(predicate)
+            .ToListAsync(cancellationToken);
+
     public async Task<Warehouse?> GetByCodeAsync(string code, CancellationToken cancellationToken = default)
     {
         var normalized = code.Trim().ToUpperInvariant();

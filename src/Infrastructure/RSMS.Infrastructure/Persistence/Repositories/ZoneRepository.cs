@@ -10,6 +10,7 @@ internal sealed class ZoneRepository : Repository<Zone>, IZoneRepository
 
     public async Task<IReadOnlyList<Zone>> GetByWarehouseAsync(int warehouseId, CancellationToken cancellationToken = default)
         => await _dbSet.AsNoTracking()
+            .Include(z => z.Locations)
             .Where(z => z.WarehouseId == warehouseId)
             .ToListAsync(cancellationToken);
 
