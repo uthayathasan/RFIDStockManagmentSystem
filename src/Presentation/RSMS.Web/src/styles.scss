@@ -1,18 +1,20 @@
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
 
 @include mat.core();
 
 // RSMS palette derived from CLAUDE.md spec
-$rsms-theme: mat.define-theme((
-  color: (
-    theme-type: light,
-    primary: mat.$azure-palette,
-    tertiary: mat.$cyan-palette,
-  ),
-  density: (
-    scale: -1,
-  ),
-));
+$rsms-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    density: (
+      scale: -1,
+    ),
+  )
+);
 
 :root {
   @include mat.all-component-themes($rsms-theme);
@@ -34,7 +36,10 @@ $rsms-theme: mat.define-theme((
 @tailwind components;
 @tailwind utilities;
 
-html, body { height: 100%; }
+html,
+body {
+  height: 100%;
+}
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
@@ -45,44 +50,91 @@ body {
 // ---------------------------------------------------------------------------
 // Material form-field hardening.
 // Tailwind's preflight (`@tailwind base`) resets every <input> with
-// `line-height: inherit; font-size: 100%; padding: 0`, which collapses the
-// MDC text-field's internal baseline grid. Combined with our global
-// `density: -1` theme (which shrinks the infix height), the input text ends
-// up overlapping the outlined border. Restoring explicit metrics on the MDC
-// input and giving the infix a sane min-height fixes every form across the
-// app — not just the login page.
+// `line-height: inherit; font-size: 100%; padding: 0; border-width: 0`,
+// which collapses the MDC text-field's internal baseline grid. Combined with
+// our global `density: -1` theme (which shrinks the infix height), the input
+// text ends up sitting flush against / overlapping the outlined border.
+//
+// Additionally, `.mdc-text-field` defaults to `align-items: baseline`, which
+// pulls the input text down to the text baseline — causing it to touch the
+// bottom border of the outlined field.
+//
+// The fix:
+//  1. Override `.mdc-text-field` alignment from baseline → center
+//  2. Restore symmetric padding on the infix container
+//  3. Restore explicit padding on the <input> itself
+//  4. Vertically center prefix/suffix icons
+// ---------------------------------------------------------------------------
 .mat-mdc-form-field {
+  // --- The MDC text-field root container ---
+  // Material defaults to `align-items: baseline` which is the primary cause
+  // of text sitting too low and touching the bottom outline border.
+  .mdc-text-field {
+    align-items: center !important;
+    padding-left: 16px !important; // space between left outline and prefix icon
+    padding-right: 16px !important; // space between right outline and suffix icon
+  }
+
+  // --- The <input> element ---
+  // Tailwind's preflight zeroes out padding; restore vertical breathing room.
   .mdc-text-field__input {
-    line-height: 1.5;
+    padding: 8px 0 8px 16px !important; // left gap keeps text clear of prefix boundary
+    line-height: 1.5 !important;
+    font-size: 1rem;
     height: auto;
     box-sizing: border-box;
   }
 
+  // --- Infix container (wraps input + floating label space) ---
+  // Use symmetric padding so text is vertically centered within the outline.
   .mat-mdc-form-field-infix {
-    min-height: 52px;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    min-height: 56px;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
     box-sizing: border-box;
-  }
-
-  .mat-mdc-form-field-flex {
+    display: flex;
     align-items: center;
+    overflow: hidden; // clip text so it can't bleed past the infix boundary
   }
 
-  .mat-mdc-form-field-icon-prefix,
+  // --- Flex row containing prefix + infix + suffix ---
+  .mat-mdc-form-field-flex {
+    align-items: center !important;
+  }
+
+  // --- Prefix icon alignment ---
+  .mat-mdc-form-field-icon-prefix {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    padding: 0 8px 0 0 !important; // right-side gap between icon and input text
+    color: var(--rsms-text-secondary);
+  }
+
+  // --- Suffix icon alignment ---
   .mat-mdc-form-field-icon-suffix {
     display: inline-flex;
     align-items: center;
+    align-self: center;
+    padding: 0 0 0 4px; // left-side gap between input text and icon
     color: var(--rsms-text-secondary);
   }
 }
 
 // Snack-bar palette
 .mat-mdc-snack-bar-container {
-  &.snack-success { --mdc-snackbar-container-color: #2dc653; }
-  &.snack-info    { --mdc-snackbar-container-color: #457b9d; }
-  &.snack-warning { --mdc-snackbar-container-color: #f4a261; }
-  &.snack-error   { --mdc-snackbar-container-color: #e63946; }
+  &.snack-success {
+    --mdc-snackbar-container-color: #2dc653;
+  }
+  &.snack-info {
+    --mdc-snackbar-container-color: #457b9d;
+  }
+  &.snack-warning {
+    --mdc-snackbar-container-color: #f4a261;
+  }
+  &.snack-error {
+    --mdc-snackbar-container-color: #e63946;
+  }
 
   &.snack-success,
   &.snack-info,

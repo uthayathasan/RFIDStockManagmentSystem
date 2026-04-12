@@ -1,0 +1,40 @@
+<div class="product-list-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Products</h1>
+      <p class="subtitle">Manage your product catalogue</p>
+    </div>
+    <div class="page-header-actions">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="category-filter">
+        <mat-label>Category</mat-label>
+        <mat-select [ngModel]="selectedCategory" (ngModelChange)="onCategoryChange($event)">
+          <mat-option [value]="undefined">All Categories</mat-option>
+          @if (categories$ | async; as categories) {
+            @for (cat of flattenCategories(categories); track cat.id) {
+              <mat-option [value]="cat.id">
+                {{ '—'.repeat(cat.level) }} {{ cat.name }}
+              </mat-option>
+            }
+          }
+        </mat-select>
+      </mat-form-field>
+      <button mat-flat-button color="primary" (click)="onAddProduct()">
+        <mat-icon>add</mat-icon>
+        Add Product
+      </button>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((products$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    [actions]="actions"
+    title="Products"
+    exportFileName="products"
+    emptyMessage="No products found"
+    emptyIcon="category"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

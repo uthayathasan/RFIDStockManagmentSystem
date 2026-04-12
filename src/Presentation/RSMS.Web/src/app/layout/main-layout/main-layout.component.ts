@@ -38,12 +38,14 @@ export class MainLayoutComponent implements OnInit {
   readonly isHandset = signal(false);
   readonly isLoading = this.loading.isLoading;
 
-  ngOnInit(): void {
+  constructor() {
     this.breakpoints
       .observe([Breakpoints.HandsetPortrait, Breakpoints.HandsetLandscape, Breakpoints.TabletPortrait])
       .pipe(takeUntilDestroyed())
       .subscribe((state) => this.isHandset.set(state.matches));
+  }
 
+  ngOnInit(): void {
     if (this.auth.isAuthenticated()) {
       this.auth.me().subscribe({ error: () => undefined });
     }

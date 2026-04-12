@@ -16,6 +16,8 @@ internal sealed class ProductCategoryRepository : Repository<ProductCategory>, I
     public async Task<IReadOnlyList<ProductCategory>> GetWithSubCategoriesAsync(CancellationToken cancellationToken = default)
         => await _dbSet.AsNoTracking()
             .Include(c => c.SubCategories)
+                .ThenInclude(sc => sc.Products)
+            .Include(c => c.Products)
             .Where(c => c.ParentCategoryId == null)
             .ToListAsync(cancellationToken);
 

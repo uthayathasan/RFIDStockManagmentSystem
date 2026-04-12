@@ -28,6 +28,9 @@ internal sealed class InventoryRepository : Repository<Inventory>, IInventoryRep
 
     public async Task<IReadOnlyList<Inventory>> GetByProductAsync(int productId, CancellationToken cancellationToken = default)
         => await _dbSet.AsNoTracking()
+            .Include(i => i.Warehouse)
+            .Include(i => i.Zone)
+            .Include(i => i.Location)
             .Where(i => i.ProductId == productId)
             .ToListAsync(cancellationToken);
 

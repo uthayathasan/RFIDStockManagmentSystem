@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using RSMS.Domain.Entities;
 using RSMS.Domain.Interfaces;
@@ -8,10 +9,24 @@ internal sealed class ProductRepository : Repository<Product>, IProductRepositor
 {
     public ProductRepository(RSMSDbContext context) : base(context) { }
 
+    public override async Task<IReadOnlyList<Product>> FindAsync(
+        Expression<Func<Product, bool>> predicate,
+        CancellationToken cancellationToken = default)
+        => await _dbSet.AsNoTracking()
+            .Include(p => p.Category)
+            .Where(predicate)
+            .ToListAsync(cancellationToken);
+
+    public override async Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken cancellationToken = default)
+        => await _dbSet.AsNoTracking()
+            .Include(p => p.Category)
+            .ToListAsync(cancellationToken);
+
     public async Task<Product?> GetBySkuAsync(string sku, CancellationToken cancellationToken = default)
     {
         var normalized = sku.Trim().ToUpperInvariant();
         return await _dbSet
+            .Include(p => p.Category)
             .FirstOrDefaultAsync(p => p.SKU == normalized, cancellationToken);
     }
 
@@ -23,6 +38,7 @@ internal sealed class ProductRepository : Repository<Product>, IProductRepositor
         var term = $"%{searchTerm.Trim()}%";
         return await _dbSet
             .AsNoTracking()
+            .Include(p => p.Category)
             .Where(p => EF.Functions.Like(p.SKU, term)
                      || EF.Functions.Like(p.Name, term)
                      || (p.Barcode != null && EF.Functions.Like(p.Barcode, term)))
@@ -31,6 +47,7 @@ internal sealed class ProductRepository : Repository<Product>, IProductRepositor
 
     public async Task<IReadOnlyList<Product>> GetByCategoryAsync(int categoryId, CancellationToken cancellationToken = default)
         => await _dbSet.AsNoTracking()
+            .Include(p => p.Category)
             .Where(p => p.CategoryId == categoryId)
             .ToListAsync(cancellationToken);
 

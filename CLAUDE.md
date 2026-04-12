@@ -26,11 +26,11 @@
 - [x] ~~7. Seed database with sample data~~ (2026-04-11)
 
 ### Phase 2 — Core Master Data
-- [ ] 8. Products module (full CRUD, both backend + frontend)
+- [x] ~~8. Products module (full CRUD, both backend + frontend)~~ (2026-04-12)
 - [ ] 9. Suppliers module
 - [ ] 10. Customers module
 - [ ] 11. Warehouses, Zones, Locations module
-- [ ] 12. Shared data table component
+- [x] ~~12. Shared data table component~~ (2026-04-11)
 
 ### Phase 3 — RFID Foundation
 - [ ] 13. RFID Tags module (register, assign, deactivate)

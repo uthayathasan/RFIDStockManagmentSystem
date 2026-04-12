@@ -2,6 +2,7 @@ using AspNetCoreRateLimit;
 using RSMS.API.Extensions;
 using RSMS.API.Middleware;
 using RSMS.API.Services;
+using RSMS.Application;
 using RSMS.Application.Common.Interfaces;
 using RSMS.Infrastructure;
 using RSMS.Infrastructure.Identity;
@@ -38,6 +39,7 @@ builder.Services.AddSwaggerWithJwt();
 builder.Services.AddRateLimitingConfigured(builder.Configuration);
 
 // Composition root: Application + Infrastructure layers
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddIdentityServices(builder.Configuration);
 

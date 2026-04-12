@@ -1,10 +1,24 @@
 import { Routes } from '@angular/router';
-import { PlaceholderPageComponent } from '../../shared/components/placeholder-page/placeholder-page.component';
 
 export default [
   {
     path: '',
-    component: PlaceholderPageComponent,
-    data: { title: 'Products', description: 'Product catalogue CRUD with categories and stock views.', icon: 'category', phase: 'Phase 2' },
+    loadComponent: () =>
+      import('./components/product-list/product-list.component').then((m) => m.ProductListComponent),
+  },
+  {
+    path: 'new',
+    loadComponent: () =>
+      import('./components/product-form/product-form.component').then((m) => m.ProductFormComponent),
+  },
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./components/product-detail/product-detail.component').then((m) => m.ProductDetailComponent),
+  },
+  {
+    path: ':id/edit',
+    loadComponent: () =>
+      import('./components/product-form/product-form.component').then((m) => m.ProductFormComponent),
   },
 ] satisfies Routes;
