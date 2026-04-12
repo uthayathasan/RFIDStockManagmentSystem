@@ -1,7 +1,7 @@
 .product-form-page {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   max-width: 900px;
 }
 
@@ -28,7 +28,7 @@ mat-card {
   border-radius: 12px;
 
   mat-card-header {
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
   }
 }
 
@@ -36,7 +36,7 @@ mat-card {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0 1rem;
-  padding-top: 0.5rem;
+  padding-top: 0.25rem;
 
   .span-2 {
     grid-column: span 2;

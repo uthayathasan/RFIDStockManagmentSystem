@@ -33,4 +33,16 @@
 
 .category-filter {
   min-width: 180px;
+
+  // Compact the dropdown to match the search field height (~40px)
+  ::ng-deep {
+    .mat-mdc-form-field-infix {
+      padding-top: 4px !important;
+      padding-bottom: 4px !important;
+    }
+    .mat-mdc-text-field-wrapper {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+  }
 }

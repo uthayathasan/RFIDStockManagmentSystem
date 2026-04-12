@@ -27,6 +27,19 @@
   flex: 1;
   min-width: 200px;
   max-width: 360px;
+
+  // Compact the search field to match toolbar height (~40px)
+  ::ng-deep {
+    .mat-mdc-form-field-infix {
+      padding-top: 4px !important;
+      padding-bottom: 4px !important;
+    }
+    .mat-mdc-text-field-wrapper {
+      // keep it tight
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+  }
 }
 
 .data-table-actions {

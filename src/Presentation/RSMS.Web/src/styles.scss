@@ -11,7 +11,7 @@ $rsms-theme: mat.define-theme(
       tertiary: mat.$cyan-palette,
     ),
     density: (
-      scale: -1,
+      scale: -3,
     ),
   )
 );
@@ -49,75 +49,91 @@ body {
 
 // ---------------------------------------------------------------------------
 // Material form-field hardening.
-// Tailwind's preflight (`@tailwind base`) resets every <input> with
-// `line-height: inherit; font-size: 100%; padding: 0; border-width: 0`,
-// which collapses the MDC text-field's internal baseline grid. Combined with
-// our global `density: -1` theme (which shrinks the infix height), the input
-// text ends up sitting flush against / overlapping the outlined border.
 //
-// Additionally, `.mdc-text-field` defaults to `align-items: baseline`, which
-// pulls the input text down to the text baseline — causing it to touch the
-// bottom border of the outlined field.
+// Tailwind's preflight (`@tailwind base`) resets <input> with
+// `padding: 0; border-width: 0; line-height: inherit` which collapses MDC's
+// internal baseline grid. The fixes below restore just enough padding to
+// keep text vertically centered and clear of outlined borders.
 //
-// The fix:
-//  1. Override `.mdc-text-field` alignment from baseline → center
-//  2. Restore symmetric padding on the infix container
-//  3. Restore explicit padding on the <input> itself
-//  4. Vertically center prefix/suffix icons
+// With density: -3 the target form-field height is ~40px.
 // ---------------------------------------------------------------------------
 .mat-mdc-form-field {
-  // --- The MDC text-field root container ---
-  // Material defaults to `align-items: baseline` which is the primary cause
-  // of text sitting too low and touching the bottom outline border.
+  // MDC text-field root — center contents vertically instead of baseline
   .mdc-text-field {
     align-items: center !important;
-    padding-left: 16px !important; // space between left outline and prefix icon
-    padding-right: 16px !important; // space between right outline and suffix icon
+    padding-left: 12px !important;
+    padding-right: 12px !important;
   }
 
-  // --- The <input> element ---
-  // Tailwind's preflight zeroes out padding; restore vertical breathing room.
+  // The <input> — restore padding Tailwind killed
   .mdc-text-field__input {
-    padding: 8px 0 8px 16px !important; // left gap keeps text clear of prefix boundary
-    line-height: 1.5 !important;
-    font-size: 1rem;
+    padding: 4px 0 4px 0 !important;
+    line-height: 1.4 !important;
+    font-size: 0.875rem;
     height: auto;
     box-sizing: border-box;
   }
 
-  // --- Infix container (wraps input + floating label space) ---
-  // Use symmetric padding so text is vertically centered within the outline.
+  // Infix — let density control min-height, just add minimal padding
   .mat-mdc-form-field-infix {
-    min-height: 56px;
-    padding-top: 16px !important;
-    padding-bottom: 16px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    overflow: hidden; // clip text so it can't bleed past the infix boundary
   }
 
-  // --- Flex row containing prefix + infix + suffix ---
+  // Flex container for prefix + infix + suffix
   .mat-mdc-form-field-flex {
     align-items: center !important;
   }
 
-  // --- Prefix icon alignment ---
+  // Prefix icon — compact spacing
   .mat-mdc-form-field-icon-prefix {
     display: inline-flex;
     align-items: center;
     align-self: center;
-    padding: 0 8px 0 0 !important; // right-side gap between icon and input text
+    padding: 0 4px 0 0 !important;
     color: var(--rsms-text-secondary);
   }
 
-  // --- Suffix icon alignment ---
+  // Suffix icon — compact spacing
   .mat-mdc-form-field-icon-suffix {
     display: inline-flex;
     align-items: center;
     align-self: center;
-    padding: 0 0 0 4px; // left-side gap between input text and icon
+    padding: 0 0 0 4px;
     color: var(--rsms-text-secondary);
+  }
+
+  // Text-prefix (e.g. £ sign) — compact spacing
+  .mat-mdc-form-field-text-prefix {
+    padding-right: 4px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Outlined floating label — ensure the notch always has enough background
+// gap so the label text doesn't clip the top border.
+// ---------------------------------------------------------------------------
+.mat-mdc-form-field-type-mat-input,
+.mat-mdc-form-field-type-mat-select {
+  .mdc-notched-outline__notch {
+    // prevent the notch from collapsing to zero width
+    min-width: 0;
+    border-right: none; // MDC handles this, but reinforce
+  }
+}
+
+// ---------------------------------------------------------------------------
+// mat-select value text — prevent text clipping on right (dropdown arrow)
+// ---------------------------------------------------------------------------
+.mat-mdc-select {
+  .mat-mdc-select-value {
+    padding-right: 4px;
+  }
+  .mat-mdc-select-trigger {
+    font-size: 0.875rem;
   }
 }
 
