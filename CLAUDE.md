@@ -33,10 +33,10 @@
 - [x] ~~12. Shared data table component~~ (2026-04-11)
 
 ### Phase 3 — RFID Foundation
-- [ ] 13. RFID Tags module (register, assign, deactivate)
-- [ ] 14. RFID Readers module (CRUD, status monitoring)
-- [ ] 15. Tag Reads ingestion endpoint
-- [ ] 16. SignalR hub setup
+- [x] ~~13. RFID Tags module (register, assign, deactivate)~~ (2026-04-13)
+- [x] ~~14. RFID Readers module (CRUD, status monitoring)~~ (2026-04-13)
+- [x] ~~15. Tag Reads ingestion endpoint~~ (2026-04-13)
+- [x] ~~16. SignalR hub setup~~ (2026-04-13)
 
 ### Phase 4 — Core Operations
 - [ ] 17. Book In module (full workflow with RFID scanning)

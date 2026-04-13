@@ -11,6 +11,7 @@ public interface IUnitOfWork : IDisposable
     ILocationRepository Locations { get; }
     IRfidTagRepository RfidTags { get; }
     IRfidReaderRepository RfidReaders { get; }
+    ITagReadRepository TagReads { get; }
     IInventoryRepository Inventory { get; }
     IBookInRepository BookIns { get; }
     IBookOutRepository BookOuts { get; }

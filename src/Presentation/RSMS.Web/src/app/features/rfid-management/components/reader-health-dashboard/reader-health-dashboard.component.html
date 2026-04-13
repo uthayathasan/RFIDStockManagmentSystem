@@ -1,0 +1,110 @@
+<div class="health-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Reader Health Dashboard</h1>
+      <p class="subtitle">Real-time status of all RFID readers</p>
+    </div>
+    <div class="page-header-actions">
+      <button mat-stroked-button (click)="onRefresh()">
+        <mat-icon>refresh</mat-icon> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card online">
+      <mat-card-content>
+        <mat-icon>check_circle</mat-icon>
+        <div class="summary-info">
+          <span class="summary-count">{{ onlineCount }}</span>
+          <span class="summary-label">Online</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card offline">
+      <mat-card-content>
+        <mat-icon>cancel</mat-icon>
+        <div class="summary-info">
+          <span class="summary-count">{{ offlineCount }}</span>
+          <span class="summary-label">Offline</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card error">
+      <mat-card-content>
+        <mat-icon>error</mat-icon>
+        <div class="summary-info">
+          <span class="summary-count">{{ errorCount }}</span>
+          <span class="summary-label">Error</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card maintenance">
+      <mat-card-content>
+        <mat-icon>build</mat-icon>
+        <div class="summary-info">
+          <span class="summary-count">{{ maintenanceCount }}</span>
+          <span class="summary-label">Maintenance</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  @if (loading()) {
+    <mat-card><mat-card-content><p class="loading-text">Loading readers...</p></mat-card-content></mat-card>
+  } @else if (readers().length === 0) {
+    <mat-card>
+      <mat-card-content>
+        <div class="empty-state">
+          <mat-icon>sensors_off</mat-icon>
+          <p>No RFID readers configured</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <!-- Reader grid -->
+    <div class="reader-grid">
+      @for (reader of readers(); track reader.id) {
+        <mat-card class="reader-card" [class]="statusClass(reader.status)">
+          <mat-card-content>
+            <div class="reader-card-header">
+              <mat-icon [class]="statusClass(reader.status)">{{ statusIcon(reader.status) }}</mat-icon>
+              <div class="reader-card-info">
+                <span class="reader-serial">{{ reader.serialNumber }}</span>
+                <span class="reader-type">{{ typeLabels[reader.readerType] }}</span>
+              </div>
+              <mat-chip-set>
+                <mat-chip [class]="statusClass(reader.status) + '-chip'">
+                  {{ statusLabels[reader.status] }}
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+            <div class="reader-card-details">
+              <div class="detail-row">
+                <span class="label">Location</span>
+                <span class="value">{{ reader.warehouseName || '—' }}{{ reader.zoneCode ? ' / ' + reader.zoneCode : '' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">IP</span>
+                <span class="value">{{ reader.ipAddress || '—' }}{{ reader.port ? ':' + reader.port : '' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Last Heartbeat</span>
+                <span class="value">{{ reader.lastHeartbeat ? (reader.lastHeartbeat | date:'short') : 'Never' }}</span>
+              </div>
+            </div>
+            <div class="reader-card-actions">
+              <button mat-button color="primary" (click)="onPing(reader)">
+                <mat-icon>wifi_tethering</mat-icon> Ping
+              </button>
+              <button mat-button (click)="onViewReader(reader)">
+                <mat-icon>visibility</mat-icon> Details
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

@@ -40,7 +40,10 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'RFID & Insights',
     items: [
-      { label: 'RFID Management', icon: 'sensors', route: '/rfid-management' },
+      { label: 'RFID Tags', icon: 'nfc', route: '/rfid-management/tags' },
+      { label: 'RFID Readers', icon: 'sensors', route: '/rfid-management/readers' },
+      { label: 'Reader Health', icon: 'monitor_heart', route: '/rfid-management/readers/health' },
+      { label: 'Tag Read Log', icon: 'rss_feed', route: '/rfid-management/reads' },
       { label: 'Reports', icon: 'analytics', route: '/reports' },
       { label: 'Alerts', icon: 'notifications', route: '/alerts' },
       { label: 'Audit Log', icon: 'history', route: '/audit-log', roles: ['Admin', 'WarehouseManager'] },

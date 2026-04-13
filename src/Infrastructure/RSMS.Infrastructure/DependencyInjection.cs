@@ -40,6 +40,7 @@ public static class DependencyInjection
         services.AddScoped<ILocationRepository, LocationRepository>();
         services.AddScoped<IRfidTagRepository, RfidTagRepository>();
         services.AddScoped<IRfidReaderRepository, RfidReaderRepository>();
+        services.AddScoped<ITagReadRepository, TagReadRepository>();
         services.AddScoped<IInventoryRepository, InventoryRepository>();
         services.AddScoped<IBookInRepository, BookInRepository>();
         services.AddScoped<IBookOutRepository, BookOutRepository>();

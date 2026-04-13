@@ -1,0 +1,99 @@
+<div class="form-page">
+  @if (loading()) {
+    <p class="loading-text">Loading reader...</p>
+  } @else {
+    <div class="page-header">
+      <button mat-icon-button (click)="onCancel()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div>
+        <h1>{{ isEditMode() ? 'Edit Reader' : 'New Reader' }}</h1>
+        <p class="subtitle">{{ isEditMode() ? 'Update reader configuration' : 'Register a new RFID reader' }}</p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-card>
+        <mat-card-header><mat-card-title>Device Information</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Serial Number</mat-label>
+              <input matInput formControlName="serialNumber">
+              @if (form.get('serialNumber')?.hasError('required')) {
+                <mat-error>Serial number is required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Reader Type</mat-label>
+              <mat-select formControlName="readerType">
+                @for (type of readerTypes; track type.value) {
+                  <mat-option [value]="type.value">{{ type.label }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Manufacturer</mat-label>
+              <input matInput formControlName="manufacturer">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Model</mat-label>
+              <input matInput formControlName="model">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Antenna Count</mat-label>
+              <input matInput formControlName="antennaCount" type="number" min="1">
+              @if (form.get('antennaCount')?.hasError('min')) {
+                <mat-error>At least 1 antenna required</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Location & Network</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Warehouse ID</mat-label>
+              <input matInput formControlName="warehouseId" type="number">
+              @if (form.get('warehouseId')?.hasError('required')) {
+                <mat-error>Warehouse ID is required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Zone ID</mat-label>
+              <input matInput formControlName="zoneId" type="number">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>IP Address</mat-label>
+              <input matInput formControlName="ipAddress" placeholder="e.g. 192.168.1.100">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Port</mat-label>
+              <input matInput formControlName="port" type="number" min="1" max="65535">
+              @if (form.get('port')?.hasError('min') || form.get('port')?.hasError('max')) {
+                <mat-error>Port must be 1–65535</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="onCancel()">Cancel</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : (isEditMode() ? 'Update Reader' : 'Create Reader') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

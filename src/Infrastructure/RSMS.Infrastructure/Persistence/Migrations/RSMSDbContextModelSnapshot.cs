@@ -1998,6 +1998,51 @@ namespace RSMS.Infrastructure.Persistence.Migrations
                     b.ToTable("Suppliers", (string)null);
                 });
 
+            modelBuilder.Entity("RSMS.Domain.Entities.TagRead", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AntennaPort")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EPC")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<decimal?>("RSSI")
+                        .HasColumnType("decimal(8,2)");
+
+                    b.Property<int?>("ReaderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReaderSerialNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("ScannedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("TagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EPC");
+
+                    b.HasIndex("ReaderId");
+
+                    b.HasIndex("ScannedAt");
+
+                    b.HasIndex("TagId");
+
+                    b.ToTable("TagReads", (string)null);
+                });
+
             modelBuilder.Entity("RSMS.Domain.Entities.Warehouse", b =>
                 {
                     b.Property<int>("Id")
@@ -2981,6 +3026,23 @@ namespace RSMS.Infrastructure.Persistence.Migrations
                     b.Navigation("Transfer");
 
                     b.Navigation("TransferLine");
+                });
+
+            modelBuilder.Entity("RSMS.Domain.Entities.TagRead", b =>
+                {
+                    b.HasOne("RSMS.Domain.Entities.RfidReader", "Reader")
+                        .WithMany()
+                        .HasForeignKey("ReaderId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("RSMS.Domain.Entities.RfidTag", "Tag")
+                        .WithMany()
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Reader");
+
+                    b.Navigation("Tag");
                 });
 
             modelBuilder.Entity("RSMS.Domain.Entities.Zone", b =>

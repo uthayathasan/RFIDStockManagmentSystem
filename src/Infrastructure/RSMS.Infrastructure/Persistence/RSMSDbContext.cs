@@ -42,6 +42,7 @@ public class RSMSDbContext : IdentityDbContext<ApplicationUser, ApplicationRole,
     // RFID
     public DbSet<RfidReader> RfidReaders => Set<RfidReader>();
     public DbSet<RfidTag> RfidTags => Set<RfidTag>();
+    public DbSet<TagRead> TagReads => Set<TagRead>();
 
     // Inventory
     public DbSet<Inventory> Inventory => Set<Inventory>();

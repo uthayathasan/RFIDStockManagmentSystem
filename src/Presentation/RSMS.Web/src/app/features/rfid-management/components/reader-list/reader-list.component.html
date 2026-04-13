@@ -1,0 +1,27 @@
+<div class="reader-list-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>RFID Readers</h1>
+      <p class="subtitle">Manage reader devices and configuration</p>
+    </div>
+    <div class="page-header-actions">
+      <button mat-flat-button color="primary" (click)="onAddReader()">
+        <mat-icon>add</mat-icon>
+        Add Reader
+      </button>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((readers$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    [actions]="actions"
+    title="Readers"
+    exportFileName="rfid-readers"
+    emptyMessage="No RFID readers configured"
+    emptyIcon="sensors"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

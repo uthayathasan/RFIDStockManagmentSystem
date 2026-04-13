@@ -1,0 +1,67 @@
+<div class="detail-page">
+  @if (loading()) {
+    <mat-card><mat-card-content><p class="loading-text">Loading reader...</p></mat-card-content></mat-card>
+  } @else if (reader()) {
+    <!-- Header -->
+    <div class="page-header">
+      <button mat-icon-button (click)="onBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-info">
+        <div class="header-top">
+          <h1>{{ reader()!.serialNumber }}</h1>
+          <mat-chip-set>
+            <mat-chip [class]="statusClass">
+              {{ readerStatusLabels[reader()!.status] }}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+        <p class="subtitle">
+          {{ readerTypeLabels[reader()!.readerType] }}
+          @if (reader()!.warehouseName) { <span> &middot; {{ reader()!.warehouseName }}</span> }
+          @if (reader()!.zoneCode) { <span> / {{ reader()!.zoneCode }}</span> }
+        </p>
+      </div>
+      <div class="header-actions">
+        <button mat-stroked-button color="primary" (click)="onPing()" [disabled]="pinging()">
+          <mat-icon>wifi_tethering</mat-icon> {{ pinging() ? 'Pinging...' : 'Ping' }}
+        </button>
+        <button mat-stroked-button color="primary" (click)="onEdit()">
+          <mat-icon>edit</mat-icon> Edit
+        </button>
+        <button mat-stroked-button color="warn" (click)="onDelete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="detail-cards">
+      <mat-card>
+        <mat-card-header><mat-card-title>Device</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="label">Serial Number</span><span class="value">{{ reader()!.serialNumber }}</span></div>
+            <div class="detail-item"><span class="label">Type</span><span class="value">{{ readerTypeLabels[reader()!.readerType] }}</span></div>
+            <div class="detail-item"><span class="label">Manufacturer</span><span class="value">{{ reader()!.manufacturer || '—' }}</span></div>
+            <div class="detail-item"><span class="label">Model</span><span class="value">{{ reader()!.model || '—' }}</span></div>
+            <div class="detail-item"><span class="label">Antennas</span><span class="value">{{ reader()!.antennaCount }}</span></div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Network & Location</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="label">IP Address</span><span class="value">{{ reader()!.ipAddress || '—' }}</span></div>
+            <div class="detail-item"><span class="label">Port</span><span class="value">{{ reader()!.port || '—' }}</span></div>
+            <div class="detail-item"><span class="label">Warehouse</span><span class="value">{{ reader()!.warehouseName || '—' }}</span></div>
+            <div class="detail-item"><span class="label">Zone</span><span class="value">{{ reader()!.zoneCode || '—' }}</span></div>
+            <div class="detail-item"><span class="label">Last Heartbeat</span><span class="value">{{ reader()!.lastHeartbeat ? (reader()!.lastHeartbeat | date:'medium') : 'Never' }}</span></div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

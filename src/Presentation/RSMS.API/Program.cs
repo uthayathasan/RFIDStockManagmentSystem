@@ -5,6 +5,7 @@ using RSMS.API.Services;
 using RSMS.Application;
 using RSMS.Application.Common.Interfaces;
 using RSMS.Infrastructure;
+using RSMS.API.Hubs;
 using RSMS.Infrastructure.Identity;
 using RSMS.Infrastructure.Persistence.Seed;
 using Serilog;
@@ -37,6 +38,9 @@ builder.Services.AddCorsConfigured(builder.Configuration);
 builder.Services.AddApiVersioningConfigured();
 builder.Services.AddSwaggerWithJwt();
 builder.Services.AddRateLimitingConfigured(builder.Configuration);
+
+// SignalR
+builder.Services.AddSignalR();
 
 // Composition root: Application + Infrastructure layers
 builder.Services.AddApplication();
@@ -88,6 +92,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<RfidHub>("/hubs/rfid");
 
 // Seed default roles, admin user, and master data on startup.
 using (var scope = app.Services.CreateScope())

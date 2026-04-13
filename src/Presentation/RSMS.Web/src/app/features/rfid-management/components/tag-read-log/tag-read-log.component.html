@@ -1,0 +1,20 @@
+<div class="read-log-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Raw Tag Read Log</h1>
+      <p class="subtitle">Browse all RFID tag scan events</p>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((reads$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    title="Tag Reads"
+    exportFileName="tag-reads"
+    emptyMessage="No tag reads recorded"
+    emptyIcon="rss_feed"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

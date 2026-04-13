@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using RSMS.Domain.Entities;
 using RSMS.Domain.Enums;
@@ -9,10 +10,20 @@ internal sealed class RfidTagRepository : Repository<RfidTag>, IRfidTagRepositor
 {
     public RfidTagRepository(RSMSDbContext context) : base(context) { }
 
+    public override async Task<IReadOnlyList<RfidTag>> FindAsync(
+        Expression<Func<RfidTag, bool>> predicate,
+        CancellationToken cancellationToken = default)
+        => await _dbSet.AsNoTracking()
+            .Include(t => t.Product)
+            .Where(predicate)
+            .ToListAsync(cancellationToken);
+
     public async Task<RfidTag?> GetByEpcAsync(string epc, CancellationToken cancellationToken = default)
     {
         var normalized = epc.Trim().ToUpperInvariant();
-        return await _dbSet.FirstOrDefaultAsync(t => t.EPC == normalized, cancellationToken);
+        return await _dbSet
+            .Include(t => t.Product)
+            .FirstOrDefaultAsync(t => t.EPC == normalized, cancellationToken);
     }
 
     public async Task<IReadOnlyList<RfidTag>> GetByProductAsync(int productId, CancellationToken cancellationToken = default)

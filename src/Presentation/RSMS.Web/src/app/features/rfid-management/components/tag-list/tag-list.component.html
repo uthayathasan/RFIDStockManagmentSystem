@@ -1,0 +1,27 @@
+<div class="tag-list-page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>RFID Tags</h1>
+      <p class="subtitle">Manage tag registry, assignment, and status</p>
+    </div>
+    <div class="page-header-actions">
+      <button mat-flat-button color="primary" (click)="onRegisterTag()">
+        <mat-icon>add</mat-icon>
+        Register Tag
+      </button>
+    </div>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="$any((tags$ | async) ?? [])"
+    [totalCount]="(totalCount$ | async) ?? 0"
+    [loading]="(loading$ | async) ?? false"
+    [actions]="actions"
+    title="Tag Registry"
+    exportFileName="rfid-tags"
+    emptyMessage="No RFID tags registered"
+    emptyIcon="nfc"
+    (stateChange)="onStateChange($event)">
+  </app-data-table>
+</div>

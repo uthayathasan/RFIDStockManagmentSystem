@@ -17,6 +17,7 @@ internal sealed class UnitOfWork : IUnitOfWork
     private ILocationRepository? _locations;
     private IRfidTagRepository? _rfidTags;
     private IRfidReaderRepository? _rfidReaders;
+    private ITagReadRepository? _tagReads;
     private IInventoryRepository? _inventory;
     private IBookInRepository? _bookIns;
     private IBookOutRepository? _bookOuts;
@@ -42,6 +43,7 @@ internal sealed class UnitOfWork : IUnitOfWork
     public ILocationRepository Locations => _locations ??= new LocationRepository(_context);
     public IRfidTagRepository RfidTags => _rfidTags ??= new RfidTagRepository(_context);
     public IRfidReaderRepository RfidReaders => _rfidReaders ??= new RfidReaderRepository(_context);
+    public ITagReadRepository TagReads => _tagReads ??= new TagReadRepository(_context);
     public IInventoryRepository Inventory => _inventory ??= new InventoryRepository(_context);
     public IBookInRepository BookIns => _bookIns ??= new BookInRepository(_context);
     public IBookOutRepository BookOuts => _bookOuts ??= new BookOutRepository(_context);
