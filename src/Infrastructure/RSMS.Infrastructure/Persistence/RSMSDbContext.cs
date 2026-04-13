@@ -46,6 +46,7 @@ public class RSMSDbContext : IdentityDbContext<ApplicationUser, ApplicationRole,
 
     // Inventory
     public DbSet<Inventory> Inventory => Set<Inventory>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     // Book In
     public DbSet<BookIn> BookIns => Set<BookIn>();
